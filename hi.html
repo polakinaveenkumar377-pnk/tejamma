@@ -1,0 +1,527 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>I'm Sorry, Teja ❤️</title>
+
+<style>
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Segoe UI", sans-serif;
+  color: #713c57;
+  background: linear-gradient(135deg,#ffe0ec,#f9c5d5,#e8d5ff);
+}
+
+.container {
+  width: 100%;
+  max-width: 560px;
+  padding: 30px 24px;
+  text-align: center;
+  border-radius: 25px;
+  background: rgba(255,255,255,.94);
+  box-shadow: 0 10px 40px #c77a9b55;
+}
+
+.heart {
+  font-size: 56px;
+  animation: beat 1s infinite;
+}
+
+@keyframes beat {
+  50% { transform: scale(1.15); }
+}
+
+h1 {
+  color: #e75480;
+  margin: 14px 0;
+}
+
+h3 {
+  color: #d94b82;
+  margin-top: 24px;
+}
+
+p {
+  line-height: 1.7;
+  margin: 14px 0;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  margin-top: 15px;
+  border: 2px solid #f3a9c3;
+  border-radius: 15px;
+  outline: none;
+  font: inherit;
+  color: #713c57;
+  background: #fff8fb;
+}
+
+button {
+  border: 0;
+  border-radius: 30px;
+  padding: 13px 21px;
+  margin: 10px 5px;
+  color: white;
+  background: #ed6c9b;
+  font-size: 15px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+button:hover {
+  transform: scale(1.04);
+  background: #d94b82;
+}
+
+#error {
+  display: none;
+  color: #d43f70;
+  font-weight: bold;
+}
+
+#apologySlide,
+#memorySlide {
+  display: none;
+}
+
+/* TYPING ANIMATION */
+
+.typing-text {
+  white-space: pre-wrap;
+  line-height: 1.8;
+  margin: 18px 0;
+  min-height: 100px;
+  text-align: left;
+}
+
+.typing-cursor::after {
+  content: "|";
+  color: #e75480;
+  animation: blink .7s infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* MEMORY PHOTOS */
+
+.memory-frame {
+  margin: 22px auto 10px;
+  padding: 9px;
+  background: #fff0f6;
+  border: 2px solid #f3bad0;
+  border-radius: 20px;
+}
+
+#memoryPhoto {
+  display: block;
+  width: 100%;
+  height: min(65vh, 520px);
+  object-fit: contain;
+  background: #f8eaf0;
+  border-radius: 13px;
+  opacity: 1;
+  transition: opacity .35s ease;
+}
+
+.caption {
+  color: #d94b82;
+  font-weight: 600;
+  margin: 14px 0;
+}
+
+.counter {
+  font-size: 13px;
+  color: #a76c86;
+}
+
+.footer {
+  margin-top: 24px;
+  font-size: 13px;
+  color: #a76c86;
+}
+
+</style>
+</head>
+
+<body>
+
+<main class="container">
+
+<!-- BACKGROUND MUSIC -->
+
+<audio id="backgroundMusic" loop>
+  <source src="Premalu - Insecurities _ Train Scene Bgm.mp3" type="audio/mpeg">
+</audio>
+
+
+<!-- SLIDE 1: PASSWORD -->
+
+<section id="passwordSlide">
+
+  <div class="heart">🔐</div>
+
+  <h1>Teja 💗</h1>
+
+  <h3>Idi ne kosame 🥺</h3>
+
+  <p>Enter the secret password ❤️</p>
+
+  <p>(nen epudu ninnu em ani pilusthano ade password)</p>
+
+  <input
+    type="password"
+    id="password"
+    placeholder="Enter password..."
+    autocomplete="off"
+    onkeydown="if(event.key==='Enter') checkPassword()"
+  >
+
+  <button onclick="checkPassword()">
+    Unlock ❤️
+  </button>
+
+  <p id="error">
+    Wrong password! 🥺<br>
+    Please try again.
+  </p>
+
+</section>
+
+
+<!-- SLIDE 2: APOLOGY -->
+
+<section id="apologySlide">
+
+  <div class="heart">❤️</div>
+
+  <h1>I'm Sorry, Teja! 🥺</h1>
+
+  <h3>Tejamma 💗</h3>
+
+  <h3>💌 My Personal Message For You</h3>
+
+  <p>SRY RA TEJA</p>
+
+  <!-- TYPING MESSAGE -->
+
+  <p id="typingMessage" class="typing-text typing-cursor"></p>
+
+  <h3>🥹 One Last Thing...</h3>
+
+  <p>
+    okati chepu teja na siggu ni vadili block cheyyaku teja ani adiga
+    inka ela block cheyyali ani anipinchindi
+  </p>
+
+  <button onclick="showMemories()">
+    See Our Memories 📸
+  </button>
+
+  
+
+  <div class="footer">
+    Made with ❤️ just for you.
+  </div>
+
+</section>
+
+
+<!-- SLIDE 3: PHOTO MEMORIES -->
+
+<section id="memorySlide">
+
+  <div class="heart">💗</div>
+
+  <h1>Our Beautiful Memories 🥹</h1>
+
+  <p>
+    Little moments, lovely memories,
+    I truly value. ❤️
+  </p>
+
+  <div class="memory-frame">
+
+    <img
+      id="memoryPhoto"
+      src="photos/photo1.webp"
+      alt="A memory together"
+    >
+
+  </div>
+
+  <div class="caption" id="photoCaption">
+    A little illustrated memory of us. ✨
+  </div>
+
+  <div class="counter" id="photoCounter">
+    1 / 5
+  </div>
+
+  <button onclick="previousPhoto()">
+    ⬅ Previous
+  </button>
+
+  <button onclick="nextPhoto()">
+    Next ➡
+  </button>
+
+  <h3>💌 A Little Message</h3>
+
+  <p>
+    No matter what happens, you
+    will be always special to me.
+    I hope we can smile together again. 🫂
+  </p>
+
+  <button onclick="backToApology()">
+    Back to Apology ❤️
+  </button>
+
+  
+
+  <div class="footer">
+    Some memories are worth keeping forever. 💗
+  </div>
+
+</section>
+
+</main>
+
+
+<script>
+
+// PASSWORD CHECK
+
+const correctPassword = "tejamma";
+
+function checkPassword() {
+
+  const entered =
+    document.getElementById("password").value;
+
+  const error =
+    document.getElementById("error");
+
+  if (entered === correctPassword) {
+
+    document.getElementById("passwordSlide").style.display = "none";
+
+    document.getElementById("apologySlide").style.display = "block";
+
+    error.style.display = "none";
+
+    // START TYPING ANIMATION
+
+    startTyping();
+
+    // START BACKGROUND MUSIC
+
+    const music =
+      document.getElementById("backgroundMusic");
+
+    music.volume = 0.5;
+
+    music.play().catch(() => {
+      console.log("Music playback was blocked.");
+    });
+
+  } else {
+
+    error.style.display = "block";
+
+    document.getElementById("password").value = "";
+
+    document.getElementById("password").focus();
+
+  }
+
+}
+
+
+// TYPING ANIMATION
+
+const apologyText = `Tejamma💗 nen ninnu chala ebandhi pettesa inka epdu ala cheyyanu,
+nuv cheppinattu vinta,ala ani ippatiki ipude natho matladu ani cheppadam ledu,
+nuv edo prblm lo unnatu unnav adi clear ayyaka matladu adi kuda ne istham,
+till then i'll wait for uh,nd kala lo kuda ninnu kavali ani ebandhi pettali ani anukoledu teja`;
+
+let typingIndex = 0;
+let typingTimer;
+
+function startTyping() {
+
+  const message =
+    document.getElementById("typingMessage");
+
+  clearTimeout(typingTimer);
+
+  typingIndex = 0;
+
+  message.textContent = "";
+
+  message.classList.add("typing-cursor");
+
+  function typeLetter() {
+
+    if (typingIndex < apologyText.length) {
+
+      message.textContent += apologyText.charAt(typingIndex);
+
+      typingIndex++;
+
+      typingTimer = setTimeout(typeLetter, 45);
+
+    } else {
+
+      message.classList.remove("typing-cursor");
+
+    }
+
+  }
+
+  typeLetter();
+
+}
+
+
+// MEMORY PHOTOS
+
+const photos = [
+
+  {
+    src: "WhatsApp Image 2026-11-01 at 7.11.43 AM.jpeg",
+    caption: "A little illustrated memory of us. ✨"
+  },
+
+  {
+    src: "WhatsApp Image 2026-12-27 at 7.42.36 PM.jpeg",
+    caption: "A moment together worth remembering. ❤️"
+  },
+
+  {
+    src: "WhatsApp Image 2026-12-28 at 6.42.58 AM.jpeg",
+    caption: "The little things can mean so much. 🫂"
+  },
+
+  {
+    src: "WhatsApp Image 2026-12-28 at 6.43.51 AM.jpeg",
+    caption: "A lovely memory captured together. 💗"
+  },
+
+  {
+    src: "WhatsApp Image 2026-12-28 at 6.51.18 AM.jpeg",
+    caption: "One more memory to keep close. 🥹"
+  }
+
+];
+
+let currentPhoto = 0;
+
+
+// OPEN MEMORIES SLIDE
+
+function showMemories() {
+
+  document.getElementById("apologySlide").style.display = "none";
+
+  document.getElementById("memorySlide").style.display = "block";
+
+  currentPhoto = 0;
+
+  updatePhoto();
+
+}
+
+
+// UPDATE PHOTO
+
+function updatePhoto() {
+
+  const image =
+    document.getElementById("memoryPhoto");
+
+  image.style.opacity = "0";
+
+  setTimeout(() => {
+
+    image.src = photos[currentPhoto].src;
+
+    image.alt = photos[currentPhoto].caption;
+
+    document.getElementById("photoCaption").textContent =
+      photos[currentPhoto].caption;
+
+    document.getElementById("photoCounter").textContent =
+      (currentPhoto + 1) + " / " + photos.length;
+
+    image.style.opacity = "1";
+
+  }, 180);
+
+}
+
+
+// NEXT PHOTO
+
+function nextPhoto() {
+
+  currentPhoto++;
+
+  if (currentPhoto >= photos.length) {
+    currentPhoto = 0;
+  }
+
+  updatePhoto();
+
+}
+
+
+// PREVIOUS PHOTO
+
+function previousPhoto() {
+
+  currentPhoto--;
+
+  if (currentPhoto < 0) {
+    currentPhoto = photos.length - 1;
+  }
+
+  updatePhoto();
+
+}
+
+
+// BACK TO APOLOGY
+
+function backToApology() {
+
+  document.getElementById("memorySlide").style.display = "none";
+
+  document.getElementById("apologySlide").style.display = "block";
+
+}
+
+</script>
+
+</body>
+</html>
